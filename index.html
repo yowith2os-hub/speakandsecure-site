@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Speak & Secure · AI helpers for creators & small businesses</title>
+<meta name="description" content="Write your AI helper's never list. Free, in 2 minutes, on your phone. Then plan a team of AI helpers in plain words: one job each, a never list, and nothing goes out without your yes.">
+<meta property="og:title" content="Speak & Secure · Write your AI helper's never list">
+<meta property="og:description" content="Free, in 2 minutes, on your phone. Paste it into Claude, ChatGPT or Gemini.">
+<meta property="og:image" content="https://speakandsecure.com/logo.png">
+<meta name="theme-color" content="#0F0D17">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0F0D17;--ink:#fff;--soft:#B9B5CC;--plane:#1C1A28;--line:#3A3650;--pink:#FF3D7F;--aqua:#3EE6E0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--aqua)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--pink);color:#fff;padding:8px 12px;border-radius:8px;z-index:9}
+section,header,footer{padding:clamp(40px,7vw,88px) max(5vw,18px)}
+.wrap{max-width:1080px;margin:0 auto}
+.narrow{max-width:720px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(5vw,18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800}
+.brand img{width:40px;height:40px;border-radius:10px}
+.brand small{display:block;font-weight:500;color:var(--soft);font-size:13px;line-height:1.2}
+h1{font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;max-width:18ch}
+h1 em{font-style:normal;color:var(--pink)}
+h2{font-weight:800;font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.01em;margin:0 0 14px}
+h3{margin:0 0 6px;font-size:19px}
+.lede{color:var(--soft);font-size:clamp(18px,2.2vw,21px);max-width:56ch;margin:0 0 28px}
+.kicker{display:inline-block;color:var(--aqua);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;background:var(--pink);color:#fff;border:0;border-radius:12px;padding:14px 22px;min-height:48px;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--plane);border-radius:16px;padding:22px}
+.num{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--aqua);color:var(--bg);font-weight:800;margin-bottom:10px}
+.alt{background:#16141F}
+/* Never List tool */
+.tool{background:var(--plane);border:1.5px solid var(--pink);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.free{display:inline-block;background:var(--aqua);color:var(--bg);font-weight:800;font-size:12px;border-radius:6px;padding:2px 8px;margin-bottom:8px}
+label.sel{display:block;font-weight:700;margin:6px 0}
+select,input[type=text],input[type=email]{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px;min-height:48px}
+.nlist{list-style:none;margin:16px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nlist label{display:flex;gap:10px;align-items:flex-start;font-weight:500;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer;min-height:48px}
+.nlist input{width:20px;height:20px;flex-shrink:0;margin-top:3px;accent-color:var(--pink)}
+.nadd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.count{color:var(--soft);font-size:14px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border-radius:10px;padding:14px;font:15px/1.5 ui-monospace,Menlo,monospace;color:var(--soft);margin:14px 0 0;max-height:240px;overflow:auto}
+.where{margin-top:14px;font-size:15px;color:var(--soft)}
+.sas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sas .card b{color:var(--pink);letter-spacing:.06em}
+.sas .card:last-child b{color:var(--aqua)}
+/* levels */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.tier{display:flex;flex-direction:column;gap:8px;background:var(--plane);border-radius:16px;padding:24px;border:1.5px solid var(--line)}
+.tier.pop{border-color:var(--pink)}
+.price{font-size:44px;font-weight:800;line-height:1}
+.price small{font-size:16px;color:var(--soft);font-weight:500}
+.tier ul{margin:4px 0 12px;padding-left:20px;color:var(--soft)}
+.tier .btn{margin-top:auto}
+.note{color:var(--soft);font-size:15px;margin-top:16px}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.badge{background:var(--plane);border-radius:14px;padding:16px;border-left:4px solid var(--aqua)}
+.badge b{display:block}
+.badge span{color:var(--soft);font-size:15px}
+details{background:var(--plane);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--soft)}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+footer p{margin:0 0 8px}
+@media(max-width:800px){.grid3,.tiers,.team{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:repeat(2,minmax(0,1fr))}.sas{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.nlist{grid-template-columns:minmax(0,1fr)}.team{grid-template-columns:minmax(0,1fr)}nav .btn{padding:10px 14px;min-height:44px;font-size:15px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Top">
+  <a class="brand" href="#"><img src="logo.png" alt="" width="40" height="40"><span>Speak &amp; Secure<small>AI helpers for creators &amp; small businesses</small></span></a>
+  <a class="btn" href="#never">Make my Never List</a>
+</nav>
+<main id="main">
+<header>
+  <div class="wrap">
+    <span class="kicker">Free · No sign-up</span>
+    <h1>Write your AI helper's <em>"never"</em> list. Free, in 2 minutes, on your phone.</h1>
+    <p class="lede">I run several small brands with a team of named AI helpers. Every one of them has a never list. Make yours here, free, and paste it into any AI tool.</p>
+    <div class="btns"><a class="btn" href="#never">Make my Never List</a><a class="btn ghost" href="#levels">See the levels</a></div>
+  </div>
+</header>
+
+<section class="alt" aria-labelledby="problem">
+  <div class="wrap">
+    <h2 id="problem">AI could help you. So why does it feel like more work?</h2>
+    <div class="grid3">
+      <div class="card"><h3>Every chat starts from scratch.</h3><p class="count">You explain your business again, every single time.</p></div>
+      <div class="card"><h3>It doesn't know your rules.</h3><p class="count">What you'd never say, never promise, never share.</p></div>
+      <div class="card"><h3>You're not sure what it might do.</h3><p class="count">So you check everything twice, or you stop using it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="never" aria-labelledby="nh">
+  <div class="wrap narrow">
+    <div class="tool">
+      <span class="free">FREE</span>
+      <h2 id="nh">Your Never List</h2>
+      <p class="count" style="margin-top:0">The rules every AI helper must follow. Tick the ones you want, add your own, then copy them into any helper.</p>
+      <label class="sel" for="nbiz">My business</label>
+      <select id="nbiz"></select>
+      <ul class="nlist" id="nlist"></ul>
+      <div class="nadd"><input type="text" id="nnew" aria-label="Add your own rule" placeholder="Add your own: e.g. Never mention a competitor by name"><button class="btn ghost" id="nAdd">Add</button></div>
+      <div class="row"><span class="count" id="ncount"></span><button class="btn" id="nCopy">Copy my Never List</button></div>
+      <pre id="nout" aria-label="Your Never List, ready to paste"></pre>
+      <p class="where"><b style="color:var(--ink)">Where do I paste it?</b> Claude: in a Project's instructions. ChatGPT: in a plugin's instructions or Custom Instructions. Gemini: in a Gem's instructions. Grok or any other tool: at the start of your chat, or wherever it keeps standing instructions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="how">
+  <div class="wrap">
+    <h2 id="how">How it works</h2>
+    <div class="grid3">
+      <div class="card"><span class="num">1</span><h3>Pick your business</h3><p class="count">Creator, shop, beauty, coach, local service, or your own.</p></div>
+      <div class="card"><span class="num">2</span><h3>Tick and add your "nevers"</h3><p class="count">Start with ours, then add rules in your own words.</p></div>
+      <div class="card"><span class="num">3</span><h3>Copy it into your AI</h3><p class="count">Claude, ChatGPT, Gemini or Grok. It's plain text, so it moves with you.</p></div>
+    </div>
+    <div class="sas" style="margin-top:28px">
+      <div class="card"><b>SPEAK</b><p style="margin:6px 0 0">You tell your helpers what to do in plain words. No code.</p></div>
+      <div class="card"><b>SECURE</b><p style="margin:6px 0 0">Each helper has a never list, and nothing goes out without your yes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="levels" aria-labelledby="lv">
+  <div class="wrap">
+    <span class="kicker">Build Your AI Team</span>
+    <h2 id="lv">Now build the helper that follows these rules.</h2>
+    <p class="lede" style="margin-bottom:0">A phone-first planner that walks you through each helper in plain words: its one job, what it reads first, what it hands you, its never list, and when it waits for your yes. You get ready-to-paste instructions.</p>
+    <div class="tiers">
+      <div class="tier"><h3>Beginner</h3><div class="price">$17</div><ul><li>1 helper, built step by step</li><li>Your Never List built in</li><li>Ready-to-paste instructions</li></ul><button class="btn ghost" disabled>Opens Mon, Dec 14</button></div>
+      <div class="tier pop"><h3>Intermediate</h3><div class="price">$37</div><ul><li>3 helpers</li><li>Who works with whom, and how work is handed off</li><li>A weekly rhythm</li></ul><button class="btn" disabled>Opens Mon, Dec 14</button></div>
+      <div class="tier"><h3>Experienced</h3><div class="price">$67</div><ul><li>6 helpers</li><li>A team lead that passes work between them</li><li>A shared notebook every helper reads first</li></ul><button class="btn ghost" disabled>Opens Mon, Dec 14</button></div>
+    </div>
+    <p class="note">Founding price until Jan 15 (11:59 PM ET). Prices go up after that.</p>
+  </div>
+</section>
+
+<section class="alt" aria-labelledby="team">
+  <div class="wrap">
+    <h2 id="team">The real team behind it</h2>
+    <p class="lede" style="margin-bottom:0">This isn't theory. It's how I run my own brands every day. Each helper has one job, a never list, and waits for my yes.</p>
+    <div class="team">
+      <div class="badge"><b>Zelda</b><span>Plans each episode of a kids' learning cartoon.</span></div>
+      <div class="badge"><b>Anna</b><span>Reads the numbers every Friday and suggests 2 or 3 things to try.</span></div>
+      <div class="badge"><b>Teresa</b><span>Checks what's trending, with sources.</span></div>
+      <div class="badge"><b>Martha</b><span>Drafts marketing plans and posts.</span></div>
+      <div class="badge"><b>Pam</b><span>Drafts a day of posts for a boundaries brand.</span></div>
+      <div class="badge"><b>Greg</b><span>Finds real, open grants with official links. Never applies.</span></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="faq">
+  <div class="wrap narrow">
+    <h2 id="faq">Questions</h2>
+    <details><summary>Is the Never List really free?</summary><p>Yes. Make it, copy it and use it in any AI tool. No sign-up, no email.</p></details>
+    <details><summary>Do I need to be technical?</summary><p>No. If you can tick boxes and type a sentence, you can do this.</p></details>
+    <details><summary>Which AI tool do I need?</summary><p>Claude, ChatGPT, Gemini or Grok. Your list is plain text, so it moves with you.</p></details>
+    <details><summary>Does a helper post or send things for me?</summary><p>Not if your never list says so. Ours hand over drafts, and we decide.</p></details>
+    <details><summary>Is what I type saved?</summary><p>No. The Never List runs in your browser. What you type isn't sent to us or saved, and it's gone when you close the page, so copy it first.</p></details>
+    <details><summary>What about custom GPTs?</summary><p>OpenAI is moving custom GPTs to plugins (<a href="https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq" rel="noopener">see their FAQ</a>). Tools change. Rules written in plain words move with you.</p></details>
+    <details><summary>What do the levels cost?</summary><p>Beginner $17, Intermediate $37, Experienced $67. These are founding prices until Jan 15. Prices go up after that.</p></details>
+    <details><summary>What's a founding price?</summary><p>The opening price for people who come early. It ends on Jan 15 and won't come back.</p></details>
+    <details><summary>Can I get a refund?</summary><p>Because you get instant access to digital instructions, all sales are final. If something doesn't work, email us and we'll help.</p></details>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <p><b style="color:var(--ink)">Speak &amp; Secure</b> · AI helpers for creators &amp; small businesses · <a href="mailto:smile@speakandsecure.com">smile@speakandsecure.com</a></p>
+    <p>Speak &amp; Secure is not affiliated with OpenAI, Anthropic, Google or xAI. Claude, ChatGPT, Gemini and Grok are their owners' trademarks.</p>
+    <p>Built with AI help and checked by a human. No income or results are promised.</p>
+    <p>© 2026 Speak &amp; Secure</p>
+  </div>
+</footer>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LABELS={beauty:"Hair and beauty",coach:"Coach or consultant",shop:"Online shop",creator:"Content creator",local:"Local service",custom:"My own business"};
+const NEV={common:["Never post, send or publish anything without my yes.","Never make up facts, numbers, reviews or results.","Never share customer or client details.","Never spend money, buy or sign up for anything.","Never promise prices, dates or refunds I haven't approved."],
+ beauty:["Never use before-and-after photos I haven't approved.","Never give medical or skin-treatment advice."],
+ coach:["Never promise results or income.","Never give legal, medical or money advice."],
+ shop:["Never make product claims I can't prove.","Never offer refunds outside my policy."],
+ creator:["Never copy another creator's videos, music or words.","Never use clips or music I don't have rights to."],
+ local:["Never quote a final price without me.","Never share a customer's address or phone number."],custom:[]};
+let biz="creator",own=[],off=new Set();
+$("nbiz").innerHTML=Object.entries(LABELS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+const rules=()=>[...NEV.common,...NEV[biz],...own];
+const picked=()=>rules().filter(x=>!off.has(x));
+const text=()=>"MY NEVER LIST\n"+picked().map(x=>"- "+x).join("\n")+"\nIf a task would break one of these rules, stop and ask me first.";
+function draw(){
+ $("nbiz").value=biz;
+ $("nlist").innerHTML=rules().map((x,i)=>`<li><label><input type="checkbox" data-i="${i}" ${off.has(x)?"":"checked"}><span>${esc(x)}</span></label></li>`).join("");
+ const n=picked().length;$("ncount").textContent=`${n} rule${n===1?"":"s"} picked`;$("nout").textContent=text();
+}
+$("nbiz").addEventListener("change",e=>{biz=e.target.value;draw()});
+$("nlist").addEventListener("change",e=>{const x=rules()[+e.target.dataset.i];e.target.checked?off.delete(x):off.add(x);$("ncount").textContent=`${picked().length} rule${picked().length===1?"":"s"} picked`;$("nout").textContent=text()});
+function add(){let v=$("nnew").value.trim();if(!v)return;if(!/^never\b/i.test(v))v="Never "+v.charAt(0).toLowerCase()+v.slice(1);if(!/[.!?]$/.test(v))v+=".";own.push(v);$("nnew").value="";draw()}
+$("nAdd").addEventListener("click",add);
+$("nnew").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();add()}});
+$("nCopy").addEventListener("click",async()=>{const b=$("nCopy");try{await navigator.clipboard.writeText(text());b.textContent="Copied ✓"}catch(e){const r=document.createRange();r.selectNodeContents($("nout"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, now copy"}setTimeout(()=>b.textContent="Copy my Never List",1800)});
+draw();
+</script>
+</body>
+</html>
